@@ -361,13 +361,13 @@ fun TxtToMockTestScreen(
                             Spacer(Modifier.width(10.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "Laptop Offline Studio (.HTML)",
+                                    text = "Complete Laptop App (.HTML)",
                                     style = MaterialTheme.typography.titleSmall,
                                     color = theme.onSurface,
                                     fontWeight = FontWeight.Bold,
                                 )
                                 Text(
-                                    text = "लैपटॉप (Windows/Mac Chrome/Edge) में सीधे .txt ड्रैग-ड्रॉप करके मॉक टेस्ट बनाने व .html डाउनलोड करने के लिए।",
+                                    text = "पूरा LEARN TALENT ऐप अब लैपटॉप (Windows/Mac) पर ऑफलाइन चलाएँ — 12 Subjects, PDF Notes, .TXT → HTML Mock Test Studio, CBT Arena और Analytics सहित।",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = theme.onSurfaceVariant,
                                 )
@@ -376,14 +376,14 @@ fun TxtToMockTestScreen(
                         Spacer(Modifier.height(10.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                             Button(
-                                onClick = { saveLaptopStudioLauncher.launch("LearnTalent-Laptop-Studio.html") },
+                                onClick = { saveLaptopStudioLauncher.launch("LearnTalent-Laptop-App.html") },
                                 colors = ButtonDefaults.buttonColors(containerColor = BrandColors.DeepNavy, contentColor = BrandColors.PremiumGold),
                                 shape = RoundedCornerShape(12.dp),
                                 modifier = Modifier.weight(1f).testTag("download_laptop_studio_btn")
                             ) {
                                 Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(Modifier.width(6.dp))
-                                Text("Save Studio .HTML", fontWeight = FontWeight.Bold)
+                                Text("Save Laptop App", fontWeight = FontWeight.Bold)
                             }
                             OutlinedButton(
                                 onClick = onShareLaptopStudio,
