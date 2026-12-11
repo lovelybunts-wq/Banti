@@ -27,6 +27,7 @@ import androidx.compose.material.icons.rounded.Quiz
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.School
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.UploadFile
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
@@ -79,6 +80,7 @@ fun TestsHubScreen(
     onOpenAllFullLengthExams: () -> Unit,
     onStartPracticeMcqs: (subjectId: String, topicId: String, subtopicId: String) -> Unit,
     onOpenSubjectTopics: (Subject) -> Unit,
+    onOpenTxtConverter: () -> Unit = {},
 ) {
     val theme = LocalStudyTheme.current
     var searchQuery by remember { mutableStateOf("") }
@@ -176,18 +178,33 @@ fun TestsHubScreen(
                                     }
                                 }
                                 Spacer(Modifier.height(12.dp))
-                                Button(
-                                    onClick = onOpenAllFullLengthExams,
-                                    shape = RoundedCornerShape(12.dp),
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = BrandColors.PremiumGold,
-                                        contentColor = BrandColors.DeepNavy
-                                    ),
-                                    modifier = Modifier.testTag("tests_hub_full_length_btn")
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
-                                    Icon(Icons.AutoMirrored.Rounded.Assignment, contentDescription = null, modifier = Modifier.size(18.dp))
-                                    Spacer(Modifier.width(8.dp))
-                                    Text("Open Full Length Exam Suites", fontWeight = FontWeight.Bold)
+                                    Button(
+                                        onClick = onOpenTxtConverter,
+                                        shape = RoundedCornerShape(12.dp),
+                                        colors = ButtonDefaults.buttonColors(
+                                            containerColor = BrandColors.PremiumGold,
+                                            contentColor = BrandColors.DeepNavy
+                                        ),
+                                        modifier = Modifier.weight(1f).testTag("tests_hub_txt_converter_btn")
+                                    ) {
+                                        Icon(Icons.Rounded.UploadFile, contentDescription = null, modifier = Modifier.size(18.dp))
+                                        Spacer(Modifier.width(6.dp))
+                                        Text(".TXT → Mock Test", fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    }
+                                    OutlinedButton(
+                                        onClick = onOpenAllFullLengthExams,
+                                        shape = RoundedCornerShape(12.dp),
+                                        border = BorderStroke(1.dp, BrandColors.SkyBlue),
+                                        modifier = Modifier.weight(1f).testTag("tests_hub_full_length_btn")
+                                    ) {
+                                        Icon(Icons.AutoMirrored.Rounded.Assignment, contentDescription = null, tint = BrandColors.SkyBlue, modifier = Modifier.size(18.dp))
+                                        Spacer(Modifier.width(6.dp))
+                                        Text("Full Length", color = BrandColors.PureWhite, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    }
                                 }
                             }
                         }

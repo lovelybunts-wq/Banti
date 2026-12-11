@@ -78,3 +78,6 @@ data object FullLengthExamsRoute
 
 @Serializable
 data class FullLengthExamTestsRoute(val examId: String)
+
+@Serializable
+data object TxtConverterRoute

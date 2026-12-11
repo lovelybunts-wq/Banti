@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEARN TALENT — Laptop .TXT to HTML Mock Test Studio</title>
+<style>
+  :root {
+    --navy: #071B3A;
+    --royal: #0756C9;
+    --sky: #55B8F2;
+    --gold: #F5C542;
+    --bg: #F1F6FD;
+    --card: #FFFFFF;
+    --ink: #0F2342;
+    --muted: #526785;
+    --border: #D2E1F4;
+    --green: #16A34A;
+    --red: #DC2626;
+    --purple: #7C3AED;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+  .topbar {
+    background: linear-gradient(135deg, var(--navy) 0%, #0D2D63 55%, var(--royal) 100%);
+    color: #fff;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    box-shadow: 0 6px 22px rgba(7, 27, 58, 0.25);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo-box {
+    width: 44px; height: 44px; border-radius: 13px;
+    background: rgba(255,255,255,0.12);
+    border: 1.5px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 18px; color: var(--gold);
+  }
+  .brand h1 { margin: 0; font-size: 19px; letter-spacing: 0.4px; }
+  .brand small { display: block; font-size: 11px; color: #C9E2FF; }
+  .top-badges { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .badge {
+    padding: 5px 11px; border-radius: 99px; font-size: 12px; font-weight: 700;
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
+  }
+  .badge-gold { background: rgba(245,197,66,0.2); border-color: var(--gold); color: var(--gold); }
+
+  .container { max-width: 1360px; margin: 22px auto; padding: 0 20px 44px; }
+  .studio-grid {
+    display: grid; grid-template-columns: 440px minmax(0, 1fr); gap: 20px; align-items: start;
+  }
+  @media (max-width: 980px) { .studio-grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    padding: 20px; box-shadow: 0 8px 24px rgba(7, 27, 58, 0.06);
+  }
+  .card h2 { margin: 0 0 8px; font-size: 18px; color: var(--navy); }
+  .muted { color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+  .dropzone {
+    border: 2px dashed var(--royal);
+    background: linear-gradient(180deg, #F5FAFF 0%, #EAF3FF 100%);
+    border-radius: 16px; padding: 24px 16px; text-align: center;
+    cursor: pointer; transition: all 0.16s ease; margin: 14px 0;
+  }
+  .dropzone:hover, .dropzone.dragover {
+    background: #DCEBFF; border-color: var(--navy); transform: translateY(-1px);
+  }
+  .dropzone strong { display: block; font-size: 15px; color: var(--navy); margin-bottom: 6px; }
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+  .field label { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .field input, .field textarea {
+    width: 100%; border: 1.5px solid var(--border); border-radius: 11px;
+    padding: 10px 12px; font-size: 14px; font-family: inherit; color: var(--ink);
+    background: #FAFDFE;
+  }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--royal); background: #fff; }
+
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .btn {
+    border: 1.5px solid var(--border); background: #fff; color: var(--ink);
+    padding: 11px 16px; border-radius: 12px; font-weight: 700; font-size: 13.5px;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    transition: all 0.14s ease;
+  }
+  .btn:hover { filter: brightness(0.97); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-primary { background: var(--royal); color: #fff; border-color: var(--royal); }
+  .btn-gold { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .btn-green { background: var(--green); color: #fff; border-color: var(--green); }
+  .btn-danger { background: #FEF2F2; color: var(--red); border-color: #FECACA; }
+
+  .summary-strip {
+    display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 16px;
+  }
+  .stat-pill {
+    background: #EDF5FF; border: 1px solid #C8DDF8; color: var(--navy);
+    padding: 7px 12px; border-radius: 11px; font-size: 13px; font-weight: 700;
+  }
+  .preview-list { display: flex; flex-direction: column; gap: 10px; max-height: 540px; overflow-y: auto; padding-right: 4px; }
+  .q-preview {
+    border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: #FAFDFE;
+  }
+  .q-preview h4 { margin: 0 0 8px; font-size: 14.5px; color: var(--navy); white-space: pre-wrap; }
+  .opt-chip {
+    display: block; padding: 6px 10px; margin: 4px 0; border-radius: 8px;
+    font-size: 13px; background: #fff; border: 1px solid #E2ECF8;
+  }
+  .opt-chip.right { background: #DCFCE7; border-color: #86EFAC; font-weight: 700; color: #14532D; }
+
+  .saved-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px; margin-top: 12px;
+  }
+  .saved-card {
+    border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: #FAFDFE;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  }
+
+  /* CBT Exam Mode */
+  #examView { display: none; }
+  .cbt-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; }
+  @media (max-width: 900px) { .cbt-layout { grid-template-columns: 1fr; } }
+  .opt-btn {
+    display: flex; align-items: flex-start; gap: 12px; text-align: left; width: 100%;
+    padding: 13px 15px; border-radius: 14px; border: 1.5px solid var(--border);
+    background: #F8FBFF; color: var(--ink); font-size: 15px; cursor: pointer; margin-bottom: 10px;
+  }
+  .opt-btn.selected { border-color: var(--royal); background: #DCEBFF; }
+  .opt-btn.correct { border-color: var(--green); background: #DCFCE7; }
+  .opt-btn.wrong { border-color: var(--red); background: #FEE2E2; }
+  .opt-letter {
+    min-width: 28px; height: 28px; border-radius: 8px; background: #fff;
+    border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 13px; flex-shrink: 0;
+  }
+  .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0; max-height: 360px; overflow-y: auto; }
+  .pal-btn {
+    height: 38px; border-radius: 10px; border: 1.5px solid var(--border);
+    background: #F1F5F9; font-weight: 700; cursor: pointer;
+  }
+  .pal-btn.current { outline: 2.5px solid var(--navy); }
+  .pal-btn.answered { background: var(--green); color: #fff; border-color: var(--green); }
+  .pal-btn.visited { background: #FEE2E2; color: var(--red); border-color: #FCA5A5; }
+  .pal-btn.marked { background: var(--purple); color: #fff; border-color: var(--purple); }
+  #resultView { display: none; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-box">LT</div>
+      <div>
+        <h1>LEARN TALENT — Laptop Mock Test Studio</h1>
+        <small>FLT – KEY OF SUCCESS • .TXT Upload → Instant CBT Mock Test &amp; Standalone .HTML Download</small>
+      </div>
+    </div>
+    <div class="top-badges">
+      <span class="badge badge-gold">100% Offline • Laptop Ready</span>
+      <button type="button" class="btn" id="backToStudioBtn" style="display:none; padding:7px 12px;" onclick="showStudio()">← Back to Studio</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- STUDIO VIEW -->
+    <section id="studioView">
+      <div class="studio-grid">
+        <div class="card">
+          <h2>1. Upload .TXT File (लैपटॉप से चुनें)</h2>
+          <p class="muted">अपनी .txt प्रश्न फ़ाइल यहाँ ड्रैग-ड्रॉप करें या चुनें — यह तुरंत CBT Mock Test में बदल जाएगी और डाउनलोड करने योग्य .html फ़ाइल बन जाएगी।</p>
+
+          <div class="dropzone" id="dropzone" onclick="document.getElementById('txtFileInput').click()">
+            <strong>📂 Click या .TXT फ़ाइल यहाँ Drop करें</strong>
+            <span class="muted">Hindi &amp; English supported • Q1./1./प्र.1 • A) B) C) D) • Ans: / उत्तर: / Answer Key</span>
+            <input type="file" id="txtFileInput" accept=".txt,text/plain" style="display:none" onchange="handleFileSelect(event)">
+          </div>
+
+          <div class="field">
+            <label>Mock Test Title (टेस्ट का नाम)</label>
+            <input type="text" id="testTitle" value="MPPSC General Studies Mock Test" placeholder="e.g. MPPSC Unit 1 Mock Test">
+          </div>
+          <div class="field">
+            <label>Exam / Subject Category</label>
+            <input type="text" id="examName" value="MPPSC / Competitive Exam" placeholder="e.g. MPPSC, SSC, Patwari">
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label>Duration (Minutes)</label>
+              <input type="number" id="durationMin" value="30" min="1" max="300">
+            </div>
+            <div class="field">
+              <label>Positive Marks (+)</label>
+              <input type="number" id="posMarks" value="2" step="0.5" min="0.5">
+            </div>
+          </div>
+          <div class="field">
+            <label>Negative Marking (- per wrong answer, 0 for none)</label>
+            <input type="number" id="negMarks" value="0" step="0.25" min="0">
+          </div>
+
+          <div class="field">
+            <label>या सीधे .TXT प्रश्न यहाँ Paste करें</label>
+            <textarea id="rawTxtInput" rows="7" placeholder="Q1. प्रश्न यहाँ लिखें...&#10;A) विकल्प 1&#10;B) विकल्प 2&#10;C) विकल्प 3&#10;D) विकल्प 4&#10;Ans: B&#10;Explanation: व्याख्या..." oninput="parseCurrentText()"></textarea>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="loadSampleTxt()">✨ Load Sample .TXT</button>
+            <button type="button" class="btn btn-danger" onclick="clearInput()">Clear</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>2. Live Mock Test Preview &amp; Actions</h2>
+          <p class="muted">पार्स किए गए प्रश्नों को जाँचें, सीधे लैपटॉप पर CBT मॉक टेस्ट दें, या शेयर/ऑफलाइन उपयोग के लिए <b>.HTML फ़ाइल डाउनलोड</b> करें।</p>
+
+          <div class="summary-strip">
+            <span class="stat-pill" id="countPill">0 Questions Detected</span>
+            <span class="stat-pill" id="ansPill">0 With Answers</span>
+            <span class="stat-pill" id="marksPill">Total: 0 Marks</span>
+          </div>
+
+          <div class="btn-row" style="margin-bottom:16px;">
+            <button type="button" class="btn btn-primary" id="startTestBtn" disabled onclick="startLaptopExam()">▶ Start CBT Mock Test Now</button>
+            <button type="button" class="btn btn-gold" id="downloadHtmlBtn" disabled onclick="downloadStandaloneHtml()">⬇ Download .HTML Mock Test</button>
+            <button type="button" class="btn btn-green" id="saveLibraryBtn" disabled onclick="saveToLaptopLibrary()">💾 Save to My Laptop Library</button>
+          </div>
+
+          <div id="warningBanner" style="display:none; padding:10px 12px; border-radius:10px; background:#FEF3C7; color:#92400E; font-size:13px; margin-bottom:12px;"></div>
+          <div class="preview-list" id="previewList">
+            <div class="muted" style="padding:28px; text-align:center; border:1px dashed var(--border); border-radius:14px;">
+              ऊपर कोई भी .txt फ़ाइल अपलोड करें या "Load Sample .TXT" दबाकर तुरंत प्रीव्यू देखें।
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h2>3. Saved Mock Tests on This Laptop</h2>
+        <p class="muted">आपके ब्राउज़र में सेव किए गए मॉक टेस्ट — कभी भी दोबारा टेस्ट दें या .HTML डाउनलोड करें।</p>
+        <div class="saved-grid" id="savedLibraryGrid"></div>
+      </div>
+    </section>
+
+    <!-- LIVE CBT EXAM VIEW -->
+    <section id="examView">
+      <div class="cbt-layout">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:16px;">
+            <strong id="cbtTitle" style="font-size:17px; color:var(--navy);">Mock Test</strong>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <span class="stat-pill" id="cbtTimer" style="background:var(--gold); color:var(--navy);">30:00</span>
+              <button type="button" class="btn" id="cbtModeToggle" onclick="toggleCbtMode()" style="padding:7px 12px;">Mode: EXAM</button>
+              <button type="button" class="btn btn-green" onclick="finishLaptopExam()" style="padding:7px 14px;">Submit Test</button>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+            <span class="stat-pill" id="cbtQCounter">Q1 / 1</span>
+            <span class="muted" id="cbtMarksLabel">+2 / -0</span>
+          </div>
+          <div id="cbtQText" style="font-size:18px; font-weight:600; line-height:1.6; margin-bottom:16px; white-space:pre-wrap;"></div>
+          <div id="cbtOptions"></div>
+          <div id="cbtExp" style="display:none; margin-top:14px; padding:12px; border-radius:12px; background:#EFF6FF; border-left:4px solid var(--royal); white-space:pre-wrap; font-size:14px;"></div>
+          <div style="display:flex; justify-content:space-between; margin-top:20px; padding-top:12px; border-top:1px solid var(--border); flex-wrap:wrap; gap:8px;">
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn" onclick="cbtPrev()">← Previous</button>
+              <button type="button" class="btn" onclick="cbtMark()" id="cbtMarkBtn">★ Mark Review</button>
+              <button type="button" class="btn btn-danger" onclick="cbtClear()">Clear</button>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="cbtNext()">Save &amp; Next →</button>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>Question Palette</strong>
+            <span id="cbtProgress" style="font-size:12px; color:var(--royal); font-weight:700;">0 Answered</span>
+          </div>
+          <div class="palette-grid" id="cbtPalette"></div>
+          <div class="muted" style="font-size:12px; margin-top:8px;">
+            <b>Shortcuts:</b> Keys <b>1-4</b> or <b>A-D</b> select option • <b>← / →</b> navigate • <b>M</b> mark review
+          </div>
+          <button type="button" class="btn btn-green" style="width:100%; margin-top:14px;" onclick="finishLaptopExam()">Finish &amp; Submit</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESULT VIEW -->
+    <section id="resultView">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <div style="font-size:12px; font-weight:800; color:var(--royal);">LEARN TALENT • CBT RESULT REPORT</div>
+            <h2 id="resTitle" style="margin:4px 0;">Result</h2>
+            <div id="resSummary" class="muted"></div>
+          </div>
+          <div style="text-align:right;">
+            <div id="resScoreBig" style="font-size:32px; font-weight:900; color:var(--navy);">0 / 0</div>
+            <div id="resPctBig" style="font-weight:700; color:var(--green);">0%</div>
+          </div>
+        </div>
+        <div class="btn-row" style="margin:14px 0 18px;">
+          <button type="button" class="btn btn-primary" onclick="window.print()">🖨 Print / Save PDF</button>
+          <button type="button" class="btn btn-gold" onclick="downloadStandaloneHtml()">⬇ Download .HTML Mock Test</button>
+          <button type="button" class="btn" onclick="startLaptopExam()">↻ Retake Test</button>
+          <button type="button" class="btn" onclick="showStudio()">← Back to Studio</button>
+        </div>
+        <div id="resBreakdown"></div>
+      </div>
+    </section>
+  </div>
+
+<script>
+let parsedQuestions = [];
+let cbtState = { idx: 0, mode: 'EXAM', timer: null, remSec: 1800, answers: [], visited: [], marked: [], config: null };
+
+function tokenToIndex(tok) {
+  const t = String(tok || '').trim().toLowerCase();
+  if (['a','1','क','अ'].includes(t)) return 0;
+  if (['b','2','ख','ब'].includes(t)) return 1;
+  if (['c','3','ग','स'].includes(t)) return 2;
+  if (['d','4','घ','द'].includes(t)) return 3;
+  if (['e','5','ङ'].includes(t)) return 4;
+  return -1;
+}
+
+function parseAnswerToken(raw, options) {
+  const trimmed = String(raw || '').trim();
+  const lead = trimmed.match(/^\(?([A-Ea-e1-5कखगघङअबसद])\)?(?:[\.\)\s:\-]|$)/);
+  if (lead) {
+    const idx = tokenToIndex(lead[1]);
+    if (idx >= 0 && idx < options.length) return idx;
+  }
+  const low = trimmed.toLowerCase();
+  for (let i = 0; i < options.length; i++) {
+    if (options[i].trim().toLowerCase() === low || (low.length >= 3 && options[i].toLowerCase().includes(low))) return i;
+  }
+  return -1;
+}
+
+function parseTxtQuestions(rawText) {
+  const cleaned = String(rawText || '').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
+  if (!cleaned) return { questions: [], warnings: [] };
+
+  const allLines = cleaned.split('\n');
+  const keyHeaderRe = /^(?:answer\s*key|answers|ans\s*key|उत्तर\s*कुंजी|उत्तरमाला)\s*[:\-–—]?\s*$/i;
+  const keyPairRe = /(?:Q\.?\s*|प्र\.?\s*)?(\d{1,4})\s*[\.\)\-:=–—]\s*\(?([A-Ea-e1-5कखगघङअबसद])\)?/g;
+  const qStartRe = /^(?:(?:Q(?:ue(?:stion)?)?\.?\s*|प्र(?:श्न)?\.?\s*)\(?(\d{1,4})\)?[\.\):\-–—]?\s+|\(?(\d{1,4})[\.\)]\s+)(.+)$/i;
+  const optRe = /^(\*?)\s*(?:\(([A-Ea-e1-5कखगघङअबसद])\)|([A-Ea-eकखगघङअबसद])[\.\)\-:])\s*(.+)$/;
+  const ansRe = /^(?:ans(?:wer)?|correct(?:\s+ans(?:wer)?)?|right\s+ans(?:wer)?|उत्तर|सही\s*उत्तर)\s*[:\-=–—\.]?\s*(.+)$/i;
+  const expRe = /^(?:exp(?:lanation)?|sol(?:ution)?|hint|note|व्याख्या|हल|विवरण)\s*[:\-=–—\.]?\s*(.*)$/i;
+  const inlineSplitRe = /(?=(?:\s+|^)(?:\([A-Da-dकखगघअबसद]\)|[A-Da-dकखगघअबसद][\.\)])\s+)/;
+
+  const answerKey = {};
+  let endIdx = allLines.length;
+  for (let i = 0; i < allLines.length; i++) {
+    if (keyHeaderRe.test(allLines[i].trim())) {
+      endIdx = i;
+      const block = allLines.slice(i + 1).join(' ');
+      let m;
+      while ((m = keyPairRe.exec(block)) !== null) {
+        const qn = parseInt(m[1], 10);
+        const oi = tokenToIndex(m[2]);
+        if (!isNaN(qn) && oi >= 0) answerKey[qn] = oi;
+      }
+      break;
+    }
+  }
+
+  const lines = allLines.slice(0, endIdx);
+  const items = [];
+  let cur = null;
+  let blankSeen = false;
+
+  function flush() {
+    if (cur && cur.qLines.join('\n').trim() && cur.opts.length >= 2) items.push(cur);
+    cur = null;
+  }
+
+  function addOpt(target, txt, star) {
+    let clean = String(txt || '').trim();
+    let isCorr = !!star;
+    const markRe = /(?:\s*\*$|\s*\[correct\]|\s*\(correct\)|\s*[✓✔✅])/i;
+    if (markRe.test(clean)) { isCorr = true; clean = clean.replace(markRe, '').trim(); }
+    if (clean) {
+      const idx = target.opts.length;
+      target.opts.push(clean);
+      if (isCorr && target.ans < 0) target.ans = idx;
+      target.state = 'OPT';
+    }
+  }
+
+  function splitInline(str) {
+    const parts = str.split(inlineSplitRe).map(s => s.trim()).filter(Boolean);
+    const cnt = parts.filter(s => optRe.test(s)).length;
+    return cnt >= 2 ? parts : [str];
+  }
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) { blankSeen = true; continue; }
+
+    const em = line.match(expRe);
+    if (em && cur) {
+      if (em[1].trim()) cur.expLines.push(em[1].trim());
+      cur.state = 'EXP';
+      blankSeen = false;
+      continue;
+    }
+
+    const am = line.match(ansRe);
+    if (am && cur && cur.opts.length > 0) {
+      cur.rawAns = am[1].trim();
+      const idx = parseAnswerToken(cur.rawAns, cur.opts);
+      if (idx >= 0) cur.ans = idx;
+      blankSeen = false;
+      continue;
+    }
+
+    const qm = line.match(qStartRe);
+    if (qm) {
+      const num = parseInt(qm[1] || qm[2], 10);
+      const body = qm[3].trim();
+      const looksNumericOpt = cur && !qm[1] && num >= 1 && num <= 5 && cur.opts.length === num - 1 && !cur.rawAns && cur.expLines.length === 0 && !blankSeen;
+      if (looksNumericOpt) {
+        addOpt(cur, body, false);
+        blankSeen = false;
+        continue;
+      }
+      flush();
+      cur = { num: isNaN(num) ? items.length + 1 : num, qLines: [], opts: [], ans: -1, rawAns: '', expLines: [], state: 'Q' };
+      const segs = splitInline(body);
+      if (segs.length > 1) {
+        cur.qLines.push(segs[0]);
+        segs.slice(1).forEach(s => { const om = s.match(optRe); if (om) addOpt(cur, om[4], om[1] === '*'); });
+      } else {
+        cur.qLines.push(body);
+      }
+      blankSeen = false;
+      continue;
+    }
+
+    const om = line.match(optRe);
+    if (om && cur) {
+      const segs = splitInline(line);
+      if (segs.length > 1) {
+        segs.forEach(s => { const m2 = s.match(optRe); if (m2) addOpt(cur, m2[4], m2[1] === '*'); });
+      } else {
+        addOpt(cur, om[4], om[1] === '*');
+      }
+      blankSeen = false;
+      continue;
+    }
+
+    if (cur && blankSeen && cur.opts.length >= 2) {
+      flush();
+      cur = { num: items.length + 1, qLines: [line], opts: [], ans: -1, rawAns: '', expLines: [], state: 'Q' };
+      blankSeen = false;
+      continue;
+    }
+
+    if (!cur) {
+      cur = { num: items.length + 1, qLines: [line], opts: [], ans: -1, rawAns: '', expLines: [], state: 'Q' };
+    } else if (cur.state === 'EXP') {
+      cur.expLines.push(line);
+    } else if (cur.state === 'OPT' && cur.opts.length > 0) {
+      cur.opts[cur.opts.length - 1] += ' ' + line;
+    } else {
+      cur.qLines.push(line);
+    }
+    blankSeen = false;
+  }
+  flush();
+
+  const finalQs = items.map((m, idx) => {
+    let ans = m.ans;
+    if (ans < 0 || ans >= m.opts.length) {
+      const k = answerKey[m.num] ?? answerKey[idx + 1];
+      if (k !== undefined && k >= 0 && k < m.opts.length) ans = k;
+    }
+    if ((ans < 0 || ans >= m.opts.length) && m.rawAns) {
+      ans = parseAnswerToken(m.rawAns, m.opts);
+    }
+    return {
+      n: idx + 1,
+      q: m.qLines.join('\n').trim(),
+      opts: m.opts,
+      ans: (ans >= 0 && ans < m.opts.length) ? ans : -1,
+      exp: m.expLines.join('\n').trim()
+    };
+  });
+
+  const warnings = [];
+  const answered = finalQs.filter(x => x.ans >= 0).length;
+  if (finalQs.length === 0) warnings.push('कोई मान्य प्रश्न नहीं मिला। कृपया Q1./1. और A) B) C) D) फ़ॉर्मेट जांचें।');
+  else if (answered < finalQs.length) warnings.push((finalQs.length - answered) + ' प्रश्नों में Ans:/उत्तर: नहीं मिला।');
+  return { questions: finalQs, warnings };
+}
+
+function getConfig() {
+  return {
+    title: (document.getElementById('testTitle').value || 'Learn Talent Mock Test').trim(),
+    examName: (document.getElementById('examName').value || 'CBT Exam').trim(),
+    durationMin: Math.max(1, parseInt(document.getElementById('durationMin').value || '30', 10)),
+    posMarks: Math.max(0.5, parseFloat(document.getElementById('posMarks').value || '2')),
+    negMarks: Math.max(0, parseFloat(document.getElementById('negMarks').value || '0'))
+  };
+}
+
+function escapeHtml(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function parseCurrentText() {
+  const txt = document.getElementById('rawTxtInput').value;
+  const res = parseTxtQuestions(txt);
+  parsedQuestions = res.questions;
+  const cfg = getConfig();
+  const ansCount = parsedQuestions.filter(q => q.ans >= 0).length;
+
+  document.getElementById('countPill').textContent = parsedQuestions.length + ' Questions Detected';
+  document.getElementById('ansPill').textContent = ansCount + ' With Answers';
+  document.getElementById('marksPill').textContent = 'Total: ' + (parsedQuestions.length * cfg.posMarks).toFixed(1).replace(/\.0$/, '') + ' Marks';
+
+  const hasQ = parsedQuestions.length > 0;
+  document.getElementById('startTestBtn').disabled = !hasQ;
+  document.getElementById('downloadHtmlBtn').disabled = !hasQ;
+  document.getElementById('saveLibraryBtn').disabled = !hasQ;
+
+  const warn = document.getElementById('warningBanner');
+  if (res.warnings.length && txt.trim()) {
+    warn.style.display = 'block';
+    warn.textContent = '⚠ ' + res.warnings.join(' ');
+  } else {
+    warn.style.display = 'none';
+  }
+
+  const list = document.getElementById('previewList');
+  if (!hasQ) {
+    list.innerHTML = '<div class="muted" style="padding:28px; text-align:center; border:1px dashed var(--border); border-radius:14px;">ऊपर .txt फ़ाइल अपलोड करें या प्रश्न पेस्ट करें।</div>';
+    return;
+  }
+  const letters = ['A','B','C','D','E'];
+  list.innerHTML = parsedQuestions.map(q => {
+    const optsHtml = q.opts.map((o, i) => '<span class="opt-chip ' + (i === q.ans ? 'right' : '') + '">' + (letters[i] || (i+1)) + ') ' + escapeHtml(o) + (i === q.ans ? ' ✓' : '') + '</span>').join('');
+    const expHtml = q.exp ? '<div class="muted" style="margin-top:6px; background:#EFF6FF; padding:8px; border-radius:8px;"><b>व्याख्या:</b> ' + escapeHtml(q.exp) + '</div>' : '';
+    return '<div class="q-preview"><h4>Q' + q.n + '. ' + escapeHtml(q.q) + '</h4>' + optsHtml + expHtml + '</div>';
+  }).join('');
+}
+
+function handleFileSelect(ev) {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  loadTxtFile(file);
+}
+
+function loadTxtFile(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    const baseName = file.name.replace(/\.txt$/i, '').replace(/[_-]+/g, ' ').trim();
+    if (baseName) document.getElementById('testTitle').value = baseName;
+    document.getElementById('rawTxtInput').value = reader.result || '';
+    parseCurrentText();
+  };
+  reader.readAsText(file, 'UTF-8');
+}
+
+const dz = document.getElementById('dropzone');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+dz.addEventListener('drop', e => {
+  e.preventDefault(); dz.classList.remove('dragover');
+  if (e.dataTransfer.files && e.dataTransfer.files[0]) loadTxtFile(e.dataTransfer.files[0]);
+});
+
+function loadSampleTxt() {
+  document.getElementById('testTitle').value = 'MPPSC & GK Sample CBT Mock Test';
+  document.getElementById('rawTxtInput').value =
+`Q1. मध्य प्रदेश की राजधानी कौन सी है? (Capital of Madhya Pradesh?)
+A) इंदौर (Indore)
+B) भोपाल (Bhopal)
+C) ग्वालियर (Gwalior)
+D) जबलपुर (Jabalpur)
+Ans: B
+Explanation: भोपाल मध्य प्रदेश की राजधानी है और झीलों का शहर कहलाता है।
+
+Q2. भारतीय संविधान का कौन सा अनुच्छेद समानता के अधिकार से संबंधित है?
+A) अनुच्छेद 14 से 18
+B) अनुच्छेद 19 से 22
+C) अनुच्छेद 25 से 28
+D) अनुच्छेद 32
+Ans: A
+Explanation: अनुच्छेद 14-18 समानता के अधिकार की गारंटी देते हैं।
+
+Q3. दक्षिण गंगा किस नदी को कहा जाता है?
+A) कृष्णा
+B) कावेरी
+C) गोदावरी
+D) नर्मदा
+Ans: C
+Explanation: गोदावरी प्रायद्वीपीय भारत की सबसे लंबी नदी है।
+
+Q4. बल (Force) का SI मात्रक क्या है?
+A) जूल
+B) वाट
+C) न्यूटन
+D) पास्कल
+Ans: C
+Explanation: बल का SI मात्रक न्यूटन (N) है।`;
+  parseCurrentText();
+}
+
+function clearInput() {
+  document.getElementById('rawTxtInput').value = '';
+  parseCurrentText();
+}
+
+function buildStandaloneExportHtml(cfg, questions) {
+  const safeJson = JSON.stringify(questions).replace(/<\//g, '<\\/');
+  const t = escapeHtml(cfg.title);
+  const ex = escapeHtml(cfg.examName);
+  return '<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>' + t + ' — LEARN TALENT CBT</title>' +
+  '<style>:root{--navy:#071B3A;--royal:#0756C9;--gold:#F5C542;--bg:#F3F7FD;--border:#D4E2F4;--green:#16A34A;--red:#DC2626;--purple:#7C3AED}*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","Noto Sans Devanagari",sans-serif;background:var(--bg);color:#0F2342}.top{background:linear-gradient(135deg,var(--navy),var(--royal));color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.pill{background:var(--gold);color:var(--navy);padding:6px 12px;border-radius:99px;font-weight:800}.wrap{max-width:1280px;margin:18px auto;padding:0 16px 36px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}@media(max-width:900px){.wrap{grid-template-columns:1fr}}.card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:0 6px 20px rgba(7,27,58,.06)}.opt{display:flex;gap:12px;width:100%;text-align:left;padding:13px;border-radius:12px;border:1.5px solid var(--border);background:#F8FBFF;margin-bottom:10px;cursor:pointer;font-size:15px}.opt.sel{border-color:var(--royal);background:#DCEBFF}.opt.ok{border-color:var(--green);background:#DCFCE7}.opt.no{border-color:var(--red);background:#FEE2E2}.btn{padding:10px 14px;border-radius:11px;border:1.5px solid var(--border);background:#fff;font-weight:700;cursor:pointer}.pri{background:var(--royal);color:#fff;border-color:var(--royal)}.grn{background:var(--green);color:#fff;border-color:var(--green)}.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}.pbtn{height:36px;border-radius:9px;border:1px solid var(--border);background:#F1F5F9;font-weight:700;cursor:pointer}.pbtn.cur{outline:2px solid var(--navy)}.pbtn.ans{background:var(--green);color:#fff}.pbtn.mrk{background:var(--purple);color:#fff}#res{display:none;max-width:1020px;margin:20px auto;padding:0 16px}</style></head><body>' +
+  '<div class="top"><div><strong>' + t + '</strong><div style="font-size:12px;color:#C9E2FF">LEARN TALENT • FLT – KEY OF SUCCESS • ' + ex + '</div></div><div style="display:flex;gap:8px;align-items:center"><span class="pill" id="tm">00:00</span><button class="btn" id="md" onclick="togMode()">Mode: EXAM</button><button class="btn grn" onclick="sub(false)">Submit</button></div></div>' +
+  '<div class="wrap" id="wk"><div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:12px"><strong id="qc">Q1</strong><span id="mk">+' + cfg.posMarks + ' / -' + cfg.negMarks + '</span></div><div id="qt" style="font-size:18px;font-weight:600;white-space:pre-wrap;margin-bottom:16px"></div><div id="ol"></div><div id="ex" style="display:none;padding:12px;border-radius:10px;background:#EFF6FF;border-left:4px solid var(--royal);margin-top:12px;white-space:pre-wrap"></div><div style="display:flex;justify-content:space-between;margin-top:18px;gap:8px;flex-wrap:wrap"><div><button class="btn" onclick="go(ci-1)">← Prev</button> <button class="btn" onclick="mkR()">★ Mark</button> <button class="btn" onclick="clr()">Clear</button></div><button class="btn pri" onclick="go(ci+1)">Save & Next →</button></div></div><div class="card"><strong>Question Palette</strong><div class="pal" id="pl"></div><button class="btn grn" style="width:100%" onclick="sub(false)">Finish & Submit</button></div></div>' +
+  '<div id="res"><div class="card"><h2 id="rt">Result</h2><div id="rs" style="font-size:18px;font-weight:800;color:var(--royal);margin-bottom:14px"></div><button class="btn pri" onclick="window.print()">Print / PDF</button> <button class="btn" onclick="location.reload()">Retake</button><div id="rb" style="margin-top:16px"></div></div></div>' +
+  '<script>const Q=' + safeJson + ',POS=' + cfg.posMarks + ',NEG=' + cfg.negMarks + ';let ci=0,md="EXAM",done=false,sec=' + (cfg.durationMin*60) + ';const A=new Array(Q.length).fill(-1),M=new Array(Q.length).fill(false),L=["A","B","C","D","E"];function fmt(s){s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}setInterval(()=>{if(done||md==="PRACTICE")return;sec--;document.getElementById("tm").textContent=fmt(sec);if(sec<=0)sub(true)},1000);function togMode(){md=md==="EXAM"?"PRACTICE":"EXAM";document.getElementById("md").textContent="Mode: "+md;ren()}function go(i){ci=(i+Q.length)%Q.length;ren()}function sel(o){if(done)return;A[ci]=o;ren()}function clr(){if(done)return;A[ci]=-1;ren()}function mkR(){M[ci]=!M[ci];ren()}function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}function ren(){const q=Q[ci];document.getElementById("qc").textContent="Question "+(ci+1)+" / "+Q.length;document.getElementById("qt").textContent=q.q;const ol=document.getElementById("ol");ol.innerHTML="";q.opts.forEach((o,i)=>{const b=document.createElement("button");b.className="opt"+(A[ci]===i?" sel":"");if(md==="PRACTICE"&&A[ci]>=0&&q.ans>=0){if(i===q.ans)b.classList.add("ok");else if(i===A[ci])b.classList.add("no")}b.innerHTML="<strong>"+L[i]+")</strong> <span>"+esc(o)+"</span>";b.onclick=()=>sel(i);ol.appendChild(b)});const ex=document.getElementById("ex");if(md==="PRACTICE"&&A[ci]>=0&&(q.exp||q.ans>=0)){ex.style.display="block";ex.textContent=(q.ans>=0?"सही उत्तर: "+L[q.ans]+") "+q.opts[q.ans]+"\n":"")+(q.exp||"")}else ex.style.display="none";const pl=document.getElementById("pl");pl.innerHTML="";Q.forEach((_,i)=>{const b=document.createElement("button");b.className="pbtn"+(i===ci?" cur":"")+(M[i]?" mrk":A[i]>=0?" ans":"");b.textContent=i+1;b.onclick=()=>go(i);pl.appendChild(b)})}function sub(auto){if(done)return;if(!auto&&!confirm("Submit test now?"))return;done=true;let c=0,w=0,a=0;Q.forEach((q,i)=>{if(A[i]>=0){a++;if(q.ans>=0){if(A[i]===q.ans)c++;else w++}}});const tot=+(Q.length*POS).toFixed(2),sc=+Math.max(0,c*POS-w*NEG).toFixed(2);document.getElementById("wk").style.display="none";document.getElementById("res").style.display="block";document.getElementById("rs").textContent="Score: "+sc+" / "+tot+" | Correct: "+c+" | Wrong: "+w+" | Skipped: "+(Q.length-a);document.getElementById("rb").innerHTML=Q.map((q,i)=>"<div style=\\"border:1px solid #D4E2F4;border-radius:12px;padding:12px;margin-bottom:10px\\"><strong>Q"+(i+1)+". "+esc(q.q)+"</strong><div>Your Ans: "+(A[i]>=0?L[A[i]]+") "+esc(q.opts[A[i]]):"Skipped")+"</div>"+(q.ans>=0?"<div style=\\"color:#15803D\\">Correct: "+L[q.ans]+") "+esc(q.opts[q.ans])+"</div>":"")+(q.exp?"<div style=\\"margin-top:6px;background:#EFF6FF;padding:8px;border-radius:8px\\">"+esc(q.exp)+"</div>":"")+"</div>").join("");if(window.LearnTalentBridge&&window.LearnTalentBridge.submitScore){window.LearnTalentBridge.submitScore(sc,tot,"Score: "+sc+" / "+tot)}}document.addEventListener("keydown",e=>{if(done)return;const k=e.key.toLowerCase();if(k==="arrowright")go(ci+1);else if(k==="arrowleft")go(ci-1);else if(k==="m")mkR();else if(["1","a"].includes(k))sel(0);else if(["2","b"].includes(k))sel(1);else if(["3","c"].includes(k))sel(2);else if(["4","d"].includes(k))sel(3)});document.getElementById("tm").textContent=fmt(sec);ren();<\/script></body></html>';
+}
+
+function downloadStandaloneHtml() {
+  if (!parsedQuestions.length) return;
+  const cfg = getConfig();
+  const html = buildStandaloneExportHtml(cfg, parsedQuestions);
+  const safeName = cfg.title.replace(/[^a-zA-Z0-9\u0900-\u097F._-]+/g, '_').replace(/^_+|_+$/g, '') || 'LearnTalent_MockTest';
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = safeName + '.html';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+// Laptop LocalStorage Library
+function loadLibrary() {
+  try { return JSON.parse(localStorage.getItem('lt_laptop_tests_v1') || '[]'); } catch (_) { return []; }
+}
+function saveToLaptopLibrary() {
+  if (!parsedQuestions.length) return;
+  const cfg = getConfig();
+  const lib = loadLibrary();
+  lib.unshift({ id: 't_' + Date.now(), cfg, questions: parsedQuestions, savedAt: new Date().toLocaleString() });
+  localStorage.setItem('lt_laptop_tests_v1', JSON.stringify(lib.slice(0, 40)));
+  renderLibrary();
+  alert('Saved "' + cfg.title + '" to your Laptop Library!');
+}
+function renderLibrary() {
+  const grid = document.getElementById('savedLibraryGrid');
+  const lib = loadLibrary();
+  if (!lib.length) {
+    grid.innerHTML = '<div class="muted">अभी कोई सेव किया गया टेस्ट नहीं है। ऊपर .txt अपलोड करके "Save to My Laptop Library" दबाएं।</div>';
+    return;
+  }
+  grid.innerHTML = lib.map(item =>
+    '<div class="saved-card"><div><strong>' + escapeHtml(item.cfg.title) + '</strong>' +
+    '<div class="muted">' + item.questions.length + ' Qs • ' + item.cfg.durationMin + ' min • ' + escapeHtml(item.savedAt) + '</div></div>' +
+    '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+    '<button class="btn btn-primary" style="padding:7px 10px; font-size:12px;" onclick="openSavedTest(\'' + item.id + '\', true)">▶ Start</button>' +
+    '<button class="btn btn-gold" style="padding:7px 10px; font-size:12px;" onclick="openSavedTest(\'' + item.id + '\', false)">⬇ .HTML</button>' +
+    '<button class="btn btn-danger" style="padding:7px 10px; font-size:12px;" onclick="deleteSavedTest(\'' + item.id + '\')">Delete</button>' +
+    '</div></div>'
+  ).join('');
+}
+function openSavedTest(id, launchNow) {
+  const item = loadLibrary().find(x => x.id === id);
+  if (!item) return;
+  document.getElementById('testTitle').value = item.cfg.title;
+  document.getElementById('examName').value = item.cfg.examName;
+  document.getElementById('durationMin').value = item.cfg.durationMin;
+  document.getElementById('posMarks').value = item.cfg.posMarks;
+  document.getElementById('negMarks').value = item.cfg.negMarks;
+  parsedQuestions = item.questions;
+  if (launchNow) startLaptopExam();
+  else downloadStandaloneHtml();
+}
+function deleteSavedTest(id) {
+  const lib = loadLibrary().filter(x => x.id !== id);
+  localStorage.setItem('lt_laptop_tests_v1', JSON.stringify(lib));
+  renderLibrary();
+}
+
+// Live CBT Engine inside Laptop Studio
+function showStudio() {
+  if (cbtState.timer) clearInterval(cbtState.timer);
+  document.getElementById('examView').style.display = 'none';
+  document.getElementById('resultView').style.display = 'none';
+  document.getElementById('studioView').style.display = 'block';
+  document.getElementById('backToStudioBtn').style.display = 'none';
+}
+
+function fmtClock(sec) {
+  const s = Math.max(0, sec);
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+
+function startLaptopExam() {
+  if (!parsedQuestions.length) return;
+  const cfg = getConfig();
+  if (cbtState.timer) clearInterval(cbtState.timer);
+  cbtState = {
+    idx: 0, mode: 'EXAM', remSec: cfg.durationMin * 60, config: cfg,
+    answers: new Array(parsedQuestions.length).fill(-1),
+    visited: new Array(parsedQuestions.length).fill(false),
+    marked: new Array(parsedQuestions.length).fill(false),
+    timer: null
+  };
+  document.getElementById('studioView').style.display = 'none';
+  document.getElementById('resultView').style.display = 'none';
+  document.getElementById('examView').style.display = 'block';
+  document.getElementById('backToStudioBtn').style.display = 'inline-flex';
+  document.getElementById('cbtTitle').textContent = cfg.title;
+  document.getElementById('cbtMarksLabel').textContent = '+' + cfg.posMarks + ' / -' + cfg.negMarks;
+  document.getElementById('cbtModeToggle').textContent = 'Mode: EXAM';
+  document.getElementById('cbtTimer').textContent = fmtClock(cbtState.remSec);
+
+  cbtState.timer = setInterval(() => {
+    if (cbtState.mode === 'PRACTICE') return;
+    cbtState.remSec--;
+    document.getElementById('cbtTimer').textContent = fmtClock(cbtState.remSec);
+    if (cbtState.remSec <= 0) finishLaptopExam(true);
+  }, 1000);
+  renderCbt();
+}
+
+function toggleCbtMode() {
+  cbtState.mode = cbtState.mode === 'EXAM' ? 'PRACTICE' : 'EXAM';
+  document.getElementById('cbtModeToggle').textContent = 'Mode: ' + cbtState.mode;
+  renderCbt();
+}
+
+function cbtSelect(o) { cbtState.answers[cbtState.idx] = o; renderCbt(); }
+function cbtClear() { cbtState.answers[cbtState.idx] = -1; renderCbt(); }
+function cbtMark() { cbtState.marked[cbtState.idx] = !cbtState.marked[cbtState.idx]; renderCbt(); }
+function cbtNext() { cbtState.idx = (cbtState.idx + 1) % parsedQuestions.length; renderCbt(); }
+function cbtPrev() { cbtState.idx = (cbtState.idx - 1 + parsedQuestions.length) % parsedQuestions.length; renderCbt(); }
+
+function renderCbt() {
+  const q = parsedQuestions[cbtState.idx];
+  cbtState.visited[cbtState.idx] = true;
+  document.getElementById('cbtQCounter').textContent = 'Question ' + (cbtState.idx + 1) + ' / ' + parsedQuestions.length;
+  document.getElementById('cbtQText').textContent = q.q;
+  document.getElementById('cbtMarkBtn').textContent = cbtState.marked[cbtState.idx] ? '★ Marked' : '★ Mark Review';
+
+  const letters = ['A','B','C','D','E'];
+  const sel = cbtState.answers[cbtState.idx];
+  const optsEl = document.getElementById('cbtOptions');
+  optsEl.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt-btn' + (sel === i ? ' selected' : '');
+    if (cbtState.mode === 'PRACTICE' && sel >= 0 && q.ans >= 0) {
+      if (i === q.ans) b.classList.add('correct');
+      else if (i === sel) b.classList.add('wrong');
+    }
+    b.innerHTML = '<span class="opt-letter">' + (letters[i] || (i+1)) + '</span><span>' + escapeHtml(opt) + '</span>';
+    b.onclick = () => cbtSelect(i);
+    optsEl.appendChild(b);
+  });
+
+  const exp = document.getElementById('cbtExp');
+  if (cbtState.mode === 'PRACTICE' && sel >= 0 && (q.exp || q.ans >= 0)) {
+    exp.style.display = 'block';
+    exp.textContent = [q.ans >= 0 ? ('सही उत्तर: ' + letters[q.ans] + ') ' + q.opts[q.ans]) : '', q.exp].filter(Boolean).join('\n');
+  } else {
+    exp.style.display = 'none';
+  }
+
+  const pal = document.getElementById('cbtPalette');
+  pal.innerHTML = '';
+  let ansCnt = 0;
+  parsedQuestions.forEach((_, i) => {
+    if (cbtState.answers[i] >= 0) ansCnt++;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pal-btn' + (i === cbtState.idx ? ' current' : '') + (cbtState.marked[i] ? ' marked' : cbtState.answers[i] >= 0 ? ' answered' : cbtState.visited[i] ? ' visited' : '');
+    b.textContent = i + 1;
+    b.onclick = () => { cbtState.idx = i; renderCbt(); };
+    pal.appendChild(b);
+  });
+  document.getElementById('cbtProgress').textContent = ansCnt + ' / ' + parsedQuestions.length + ' Answered';
+}
+
+function finishLaptopExam(auto) {
+  if (!auto && !confirm('क्या आप मॉक टेस्ट सबमिट करना चाहते हैं?')) return;
+  if (cbtState.timer) clearInterval(cbtState.timer);
+  const cfg = cbtState.config;
+  let correct = 0, wrong = 0, attempted = 0;
+  parsedQuestions.forEach((q, i) => {
+    if (cbtState.answers[i] >= 0) {
+      attempted++;
+      if (q.ans >= 0) {
+        if (cbtState.answers[i] === q.ans) correct++;
+        else wrong++;
+      }
+    }
+  });
+  const unatt = parsedQuestions.length - attempted;
+  const total = +(parsedQuestions.length * cfg.posMarks).toFixed(2);
+  const score = +Math.max(0, correct * cfg.posMarks - wrong * cfg.negMarks).toFixed(2);
+  const pct = total > 0 ? +((score / total) * 100).toFixed(1) : 0;
+
+  document.getElementById('examView').style.display = 'none';
+  document.getElementById('resultView').style.display = 'block';
+  document.getElementById('resTitle').textContent = cfg.title;
+  document.getElementById('resScoreBig').textContent = score + ' / ' + total;
+  document.getElementById('resPctBig').textContent = pct + '% Score';
+  document.getElementById('resSummary').textContent = 'Correct: ' + correct + ' • Wrong: ' + wrong + ' • Skipped: ' + unatt;
+
+  const letters = ['A','B','C','D','E'];
+  document.getElementById('resBreakdown').innerHTML = parsedQuestions.map((q, i) => {
+    const sel = cbtState.answers[i];
+    const ok = sel >= 0 && sel === q.ans;
+    const col = sel < 0 ? '#64748B' : ok ? '#16A34A' : '#DC2626';
+    const lbl = sel < 0 ? 'Skipped' : (q.ans < 0 ? 'Attempted' : ok ? 'Correct ✓' : 'Wrong ✗');
+    return '<div class="q-preview" style="margin-bottom:10px;">' +
+      '<div style="display:flex; justify-content:space-between;"><strong>Q' + (i+1) + '.</strong><span style="color:' + col + '; font-weight:800;">' + lbl + '</span></div>' +
+      '<h4 style="margin-top:6px;">' + escapeHtml(q.q) + '</h4>' +
+      '<div class="muted">Your Answer: <b>' + (sel >= 0 ? letters[sel] + ') ' + escapeHtml(q.opts[sel]) : 'Not Attempted') + '</b></div>' +
+      (q.ans >= 0 ? '<div style="font-size:13px; color:#15803D;">Correct Answer: <b>' + letters[q.ans] + ') ' + escapeHtml(q.opts[q.ans]) + '</b></div>' : '') +
+      (q.exp ? '<div class="muted" style="margin-top:6px; background:#EFF6FF; padding:8px; border-radius:8px;">' + escapeHtml(q.exp) + '</div>' : '') +
+      '</div>';
+  }).join('');
+}
+
+document.addEventListener('keydown', e => {
+  if (document.getElementById('examView').style.display !== 'block') return;
+  const k = e.key.toLowerCase();
+  if (k === 'arrowright') cbtNext();
+  else if (k === 'arrowleft') cbtPrev();
+  else if (k === 'm') cbtMark();
+  else if (['1','a'].includes(k)) cbtSelect(0);
+  else if (['2','b'].includes(k)) cbtSelect(1);
+  else if (['3','c'].includes(k)) cbtSelect(2);
+  else if (['4','d'].includes(k)) cbtSelect(3);
+});
+
+renderLibrary();
+</script>
+</body>
+</html>

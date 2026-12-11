@@ -322,6 +322,50 @@ class LocalFileStorage(private val context: Context) {
         runCatching { context.startActivity(intent) }
     }
 
+    fun shareHtmlFile(file: File, chooserTitle: String = "Share HTML Mock Test") {
+        val uri = getFileProviderUri(file)
+        val intent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/html"
+            putExtra(Intent.EXTRA_STREAM, uri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        val chooser = Intent.createChooser(intent, chooserTitle).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        context.startActivity(chooser)
+    }
+
+    suspend fun readTextFromUri(uri: Uri): Pair<String, String> = withContext(Dispatchers.IO) {
+        val displayName = queryDisplayName(uri) ?: "mock_test.txt"
+        val text = context.contentResolver.openInputStream(uri)?.use { stream ->
+            stream.readBytes().toString(Charsets.UTF_8)
+        } ?: throw IllegalStateException("फ़ाइल पढ़ी नहीं जा सकी।")
+        displayName to text
+    }
+
+    suspend fun writeHtmlToUri(uri: Uri, htmlContent: String) = withContext(Dispatchers.IO) {
+        context.contentResolver.openOutputStream(uri)?.use { out ->
+            out.write(htmlContent.toByteArray(Charsets.UTF_8))
+            out.flush()
+        } ?: throw IllegalStateException("HTML फ़ाइल सेव नहीं हो सकी।")
+    }
+
+    suspend fun exportHtmlToLocalFile(uid: String, baseFileName: String, htmlContent: String): File =
+        withContext(Dispatchers.IO) {
+            val safeName = baseFileName
+                .replace(Regex("[^a-zA-Z0-9._-]"), "_")
+                .trim('_')
+                .ifBlank { "LearnTalent_MockTest" }
+            val finalName = if (safeName.endsWith(".html", ignoreCase = true)) safeName else "$safeName.html"
+            val dest = File(exportsDir(uid), finalName)
+            dest.writeText(htmlContent, Charsets.UTF_8)
+            dest
+        }
+
+    suspend fun readBundledLaptopStudioHtml(): String = withContext(Dispatchers.IO) {
+        context.assets.open("LearnTalent-Laptop-Studio.html").bufferedReader(Charsets.UTF_8).use { it.readText() }
+    }
+
     fun queryDisplayName(uri: Uri): String? {
         return try {
             context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->

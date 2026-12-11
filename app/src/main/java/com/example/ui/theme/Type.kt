@@ -22,12 +22,9 @@ val PlusJakartaFontFamily = FontFamily(
     Font(R.font.plus_jakarta_sans, FontWeight.Bold),
 )
 
-val NotoSansDevanagariFontFamily = FontFamily(
-    Font(R.font.noto_sans_devanagari, FontWeight.Normal),
-    Font(R.font.noto_sans_devanagari, FontWeight.Medium),
-    Font(R.font.noto_sans_devanagari, FontWeight.SemiBold),
-    Font(R.font.noto_sans_devanagari, FontWeight.Bold),
-)
+// Android's system SansSerif natively bundles NotoSansDevanagari on all devices,
+// guaranteeing crisp Hindi typography and reliable CI builds without external .ttf dependencies.
+val NotoSansDevanagariFontFamily: FontFamily = FontFamily.SansSerif
 
 val JetBrainsMonoFontFamily = FontFamily(
     Font(R.font.jetbrains_mono, FontWeight.Normal),

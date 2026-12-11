@@ -573,4 +573,76 @@ class PlatformFeaturesUnitTest {
         assertEquals(com.example.ui.theme.BrandColors.RoyalBlue, com.example.ui.theme.StudyThemeOption.BUNTS_ROYAL_LIGHT.primary)
         assertEquals(com.example.ui.theme.BrandColors.DeepNavy, com.example.ui.theme.StudyThemeOption.BUNTS_NAVY_DARK.background)
     }
+
+    @Test
+    fun `txt converter parses bilingual sample txt with all questions answers and explanations`() {
+        val parsed = com.example.data.local.TxtToHtmlMockTestConverter.parseTxt(
+            com.example.data.local.TxtToHtmlMockTestConverter.SAMPLE_BILINGUAL_TXT
+        )
+        assertEquals(4, parsed.questions.size)
+        assertEquals(4, parsed.answeredCount)
+        assertEquals(1, parsed.questions[0].correctIndex) // B) Bhopal
+        assertEquals(0, parsed.questions[1].correctIndex) // A) Art 14-18
+        assertEquals(2, parsed.questions[2].correctIndex) // C) Godavari
+        assertEquals(2, parsed.questions[3].correctIndex) // C) Newton
+        assertTrue(parsed.questions.all { it.explanation.isNotBlank() })
+    }
+
+    @Test
+    fun `txt converter handles Hindi Devanagari options inline options star markers and trailing answer key`() {
+        val mixedTxt = """
+            प्र. 1. भारत का राष्ट्रीय पक्षी कौन सा है?
+            (क) कबूतर
+            (ख) मोर
+            (ग) तोता
+            (घ) हंस
+            उत्तर: ख
+            व्याख्या: मोर भारत का राष्ट्रीय पक्षी है।
+
+            2. Which planet is known as the Red Planet?
+            A) Venus   B) Mars*   C) Jupiter   D) Saturn
+
+            Q3. Who wrote the Indian National Anthem?
+            A. Bankim Chandra Chatterjee
+            B. Rabindranath Tagore
+            C. Sarojini Naidu
+            D. Subhas Chandra Bose
+
+            Answer Key:
+            3-B
+        """.trimIndent()
+
+        val parsed = com.example.data.local.TxtToHtmlMockTestConverter.parseTxt(mixedTxt)
+        assertEquals(3, parsed.questions.size)
+        assertEquals(3, parsed.answeredCount)
+        assertEquals(1, parsed.questions[0].correctIndex) // ख -> मोर
+        assertTrue(parsed.questions[0].explanation.contains("राष्ट्रीय पक्षी"))
+        assertEquals(1, parsed.questions[1].correctIndex) // Mars*
+        assertEquals("Mars", parsed.questions[1].options[1])
+        assertEquals(1, parsed.questions[2].correctIndex) // Trailing Answer Key 3-B
+    }
+
+    @Test
+    fun `txt converter generates standalone offline laptop and android bridge compatible html`() {
+        val parsed = com.example.data.local.TxtToHtmlMockTestConverter.parseTxt(
+            com.example.data.local.TxtToHtmlMockTestConverter.SAMPLE_BILINGUAL_TXT
+        )
+        val html = com.example.data.local.TxtToHtmlMockTestConverter.generateStandaloneHtml(
+            config = com.example.data.local.TxtMockTestConfig(
+                title = "MPPSC Mock Test 01",
+                examName = "MPPSC Prelims",
+                durationMinutes = 45,
+                positiveMarks = 2.0,
+                negativeMarks = 0.5
+            ),
+            questions = parsed.questions
+        )
+        assertTrue(html.contains("<!DOCTYPE html>"))
+        assertTrue(html.contains("MPPSC Mock Test 01"))
+        assertTrue(html.contains("LearnTalentBridge.submitScore"))
+        assertTrue(html.contains("data-question"))
+        assertTrue(html.contains("data-correct=\"true\""))
+        assertTrue(html.contains("keydown"))
+    }
 }
+

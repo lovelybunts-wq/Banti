@@ -97,6 +97,7 @@ import com.example.ui.navigation.SubtopicsRoute
 import com.example.ui.navigation.TestResultRoute
 import com.example.ui.navigation.TestsHubRoute
 import com.example.ui.navigation.TopicsRoute
+import com.example.ui.navigation.TxtConverterRoute
 import com.example.ui.screens.AdminPanelScreen
 import com.example.ui.screens.BookmarksScreen
 import com.example.ui.screens.FullLengthExamTestsScreen
@@ -116,6 +117,7 @@ import com.example.ui.screens.SubtopicsScreen
 import com.example.ui.screens.TestResultScreen
 import com.example.ui.screens.TestsHubScreen
 import com.example.ui.screens.TopicsScreen
+import com.example.ui.screens.TxtToMockTestScreen
 import com.example.ui.security.BiometricLockScreen
 import com.example.ui.theme.LearnTalentTheme
 import com.example.ui.theme.LocalStudyTheme
@@ -532,6 +534,7 @@ private fun AuthenticatedAppContent(
                             onOpenBookmarks = { navController.navigate(BookmarksRoute) },
                             onOpenAdminPanel = { navController.navigate(AdminPanelRoute) },
                             onOpenSupport = { whatsAppPrefill = WhatsAppRequestPrefill() },
+                            onOpenTxtConverter = { navController.navigate(TxtConverterRoute) },
                             onBookmarkSubject = { subj ->
                                 viewModel.toggleBookmark(BookmarkType.SAVED_TOPIC, subj.nameEn, subj.nameHi ?: "Subject", subj.id, subjectId = subj.id)
                             },
@@ -550,7 +553,25 @@ private fun AuthenticatedAppContent(
                             onOpenFullLengthExam = { exam -> navController.navigate(FullLengthExamTestsRoute(exam.id)) },
                             onOpenAllFullLengthExams = { navController.navigate(FullLengthExamsRoute) },
                             onStartPracticeMcqs = { sId, tId, stId -> navController.navigate(McqPracticeRoute(sId, tId, stId)) },
-                            onOpenSubjectTopics = { subj -> navController.navigate(TopicsRoute(subj.id)) }
+                            onOpenSubjectTopics = { subj -> navController.navigate(TopicsRoute(subj.id)) },
+                            onOpenTxtConverter = { navController.navigate(TxtConverterRoute) }
+                        )
+                    }
+
+                    composable<TxtConverterRoute> {
+                        TxtToMockTestScreen(
+                            fullLengthExams = fullLengthExams,
+                            onReadTxtUri = { uri, cb -> viewModel.readTxtFileForConverter(uri, cb) },
+                            onCreateAndLaunchMockTest = { examId, examName, title, html ->
+                                viewModel.saveTxtConvertedMockTest(examId, examName, title, html) { createdNote ->
+                                    openNoteDestination(createdNote, examName, testMode = true)
+                                }
+                            },
+                            onSaveHtmlToUri = { uri, html, label -> viewModel.saveHtmlToUserUri(uri, html, label) },
+                            onShareHtml = { title, html -> viewModel.shareConvertedHtmlFile(title, html) },
+                            onSaveLaptopStudioToUri = { uri -> viewModel.exportLaptopStudioToUri(uri) },
+                            onShareLaptopStudio = { viewModel.shareLaptopStudioHtml() },
+                            onBack = { navController.popBackStack() }
                         )
                     }
 

@@ -59,6 +59,7 @@ import androidx.compose.material.icons.rounded.School
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Sync
+import androidx.compose.material.icons.rounded.UploadFile
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -157,6 +158,7 @@ fun HomeSubjectsScreen(
     onOpenBookmarks: () -> Unit,
     onOpenAdminPanel: () -> Unit,
     onOpenSupport: () -> Unit,
+    onOpenTxtConverter: () -> Unit = {},
     onBookmarkSubject: (Subject) -> Unit,
     onAddSubject: (String, String?, String, String, Long) -> Unit,
 ) {
@@ -668,6 +670,31 @@ fun HomeSubjectsScreen(
 
                                     Tactile3DCard(
                                         modifier = Modifier.fillMaxWidth(),
+                                        accentColor = theme.goldAccent,
+                                        onClick = onOpenTxtConverter,
+                                        testTag = "home_txt_to_html_card",
+                                        contentPadding = PaddingValues(14.dp)
+                                    ) {
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.SpaceBetween,
+                                            modifier = Modifier.fillMaxWidth()
+                                        ) {
+                                            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+                                                TactileIconOrb(icon = Icons.Rounded.UploadFile, tint = theme.goldAccent, size = 44.dp)
+                                                Spacer(Modifier.width(12.dp))
+                                                Column {
+                                                    Text(".TXT → Mock Test & HTML Studio", style = MaterialTheme.typography.titleSmall, color = theme.onSurface, fontWeight = FontWeight.Bold)
+                                                    Text(".txt अपलोड करें → तुरंत Mock Test + Laptop .HTML डाउनलोड करें", style = MaterialTheme.typography.bodySmall, color = theme.onSurfaceVariant)
+                                                }
+                                            }
+                                            Spacer(Modifier.width(8.dp))
+                                            Tactile3DBadge(text = "Laptop Ready", color = theme.primary)
+                                        }
+                                    }
+
+                                    Tactile3DCard(
+                                        modifier = Modifier.fillMaxWidth(),
                                         accentColor = theme.primary,
                                         onClick = onOpenFullLengthTests,
                                         testTag = "home_full_length_tests_card",
@@ -826,6 +853,9 @@ fun HomeSubjectsScreen(
             ) {
                 LearnTalentBrandHeader(customLogoFile = null, subtitle = resolvedName)
                 Spacer(Modifier.height(4.dp))
+                DrawerMenuItem(Icons.Rounded.UploadFile, ".TXT → Mock Test & HTML Studio", "Upload .txt & download Laptop .html", theme.goldAccent) {
+                    showDrawerSheet = false; onOpenTxtConverter()
+                }
                 DrawerMenuItem(Icons.AutoMirrored.Rounded.Assignment, "Full Length Exams", "${fullLengthExams.size} Exam Categories", theme.primary) {
                     showDrawerSheet = false; onOpenFullLengthTests()
                 }

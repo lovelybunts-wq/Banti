@@ -737,6 +737,123 @@ class MainViewModel(
         )
     }
 
+    fun readTxtFileForConverter(uri: Uri, onLoaded: (fileName: String, rawText: String) -> Unit) {
+        viewModelScope.launch {
+            try {
+                val (fileName, text) = fileStorage.readTextFromUri(uri)
+                onLoaded(fileName, text)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _toastEvents.tryEmit(e.message ?: ".TXT फ़ाइल पढ़ने में त्रुटि हुई।")
+            }
+        }
+    }
+
+    fun saveTxtConvertedMockTest(
+        examId: String,
+        examName: String,
+        title: String,
+        htmlContent: String,
+        onCreated: (StudyNote) -> Unit,
+    ) {
+        viewModelScope.launch {
+            val noteId = "note_${StudyDateUtils.newValidId()}"
+            val finalTitle = title.trim().ifBlank { "TXT Mock Test" }
+            val resolvedExamId = examId.ifBlank { FullLengthExamDefaults.builtInExams.first().id }
+            val resolvedFolder = examName.trim().ifBlank { "Full Length Test" }
+            try {
+                val fileName = fileStorage.writeLocalHtml(storageOwnerId, noteId, finalTitle, htmlContent)
+                val inlineHtml = if (htmlContent.length <= 190_000) htmlContent else null
+                offlineStore.addNote(
+                    noteId = noteId,
+                    subjectId = FullLengthExamDefaults.SUBJECT_ID,
+                    topicId = resolvedExamId,
+                    subtopicId = FullLengthExamDefaults.SUBTOPIC_ID,
+                    folderName = resolvedFolder,
+                    title = finalTitle,
+                    noteType = NoteType.HTML,
+                    localFileName = fileName,
+                    htmlContent = inlineHtml,
+                    isMockTest = true,
+                )
+                val createdNote = StudyNote(
+                    id = noteId,
+                    subjectId = FullLengthExamDefaults.SUBJECT_ID,
+                    topicId = resolvedExamId,
+                    subtopicId = FullLengthExamDefaults.SUBTOPIC_ID,
+                    folderName = resolvedFolder,
+                    title = finalTitle,
+                    noteType = NoteType.HTML.name,
+                    localFileName = fileName,
+                    htmlContent = inlineHtml,
+                    isMockTest = true,
+                )
+                _toastEvents.tryEmit("Mock Test '$finalTitle' तैयार और सेव हो गया!")
+                scheduleAutoSyncIfEligible()
+                onCreated(createdNote)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _toastEvents.tryEmit(e.message ?: "Mock Test सेव करने में त्रुटि हुई।")
+            }
+        }
+    }
+
+    fun saveHtmlToUserUri(uri: Uri, htmlContent: String, label: String) {
+        viewModelScope.launch {
+            try {
+                fileStorage.writeHtmlToUri(uri, htmlContent)
+                _toastEvents.tryEmit("'$label' डाउनलोड/सेव हो गई! अब इसे Laptop या Browser में खोल सकते हैं।")
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _toastEvents.tryEmit(e.message ?: "HTML डाउनलोड विफल रहा।")
+            }
+        }
+    }
+
+    fun shareConvertedHtmlFile(title: String, htmlContent: String) {
+        viewModelScope.launch {
+            try {
+                val file = fileStorage.exportHtmlToLocalFile(storageOwnerId, title, htmlContent)
+                fileStorage.shareHtmlFile(file, "Share HTML Mock Test")
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _toastEvents.tryEmit(e.message ?: "HTML शेयर करने में त्रुटि हुई।")
+            }
+        }
+    }
+
+    fun exportLaptopStudioToUri(uri: Uri) {
+        viewModelScope.launch {
+            try {
+                val html = fileStorage.readBundledLaptopStudioHtml()
+                fileStorage.writeHtmlToUri(uri, html)
+                _toastEvents.tryEmit("LearnTalent-Laptop-Studio.html सेव हो गई! इसे Laptop में Chrome/Edge से खोलें।")
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _toastEvents.tryEmit(e.message ?: "Laptop Studio एक्सपोर्ट विफल रहा।")
+            }
+        }
+    }
+
+    fun shareLaptopStudioHtml() {
+        viewModelScope.launch {
+            try {
+                val html = fileStorage.readBundledLaptopStudioHtml()
+                val file = fileStorage.exportHtmlToLocalFile(storageOwnerId, "LearnTalent-Laptop-Studio.html", html)
+                fileStorage.shareHtmlFile(file, "Send Laptop Studio HTML to Laptop")
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _toastEvents.tryEmit(e.message ?: "Laptop Studio शेयर विफल रहा।")
+            }
+        }
+    }
+
     fun createFolder(subjectId: String, topicId: String, subtopicId: String, folderName: String) {
         viewModelScope.launch {
             val noteId = "note_${StudyDateUtils.newValidId()}"
